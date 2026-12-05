@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ordergo | Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../browse/style.css" />
+  <link rel="stylesheet" href="../shared/ordergo.css" />
+</head>
+<body id="top" data-page="">
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="../home/ordergo.html" aria-label="Ordergo home">
+        <img src="../browse/logo-10.png" alt="Order" />
+        <span>go</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Main">
+        <a href="../home/ordergo.html">Home</a>
+        <a href="../browse/searchfood.html">Browse Menu</a>
+        <a href="../offers/offer.html">Special Offers</a>
+        <a href="../menus/veg/veg.html">Restaurant</a>
+        <a href="../order/order.html">Track Order</a>
+      </nav>
+
+      <a class="login" href="../home/login.html">
+        <img src="../browse/male-user0.png" alt="" />
+        Login
+      </a>
+    </div>
+  </header>
+
+  <main class="og-page">
+    <nav class="og-crumbs" aria-label="Breadcrumb"><a href="../home/ordergo.html">Home</a> / <a href="../cart/cart.html">Cart</a> / <span aria-current="page">Checkout</span></nav>
+    <div class="og-head">
+      <h1>Checkout</h1>
+      <p>Confirm your details and choose how you'd like to pay.</p>
+    </div>
+
+    <div id="coEmpty" class="og-card og-empty" hidden>
+      <div class="emoji">🛒</div>
+      <h2>Your cart is empty</h2>
+      <p>Add something delicious before checking out.</p>
+      <a class="og-btn" href="../browse/searchfood.html">Browse Menu</a>
+    </div>
+
+    <form id="checkoutForm" class="og-two-col" novalidate hidden>
+      <div class="co-form">
+        <section class="og-card co-card" aria-labelledby="bill-title">
+          <h2 class="og-card__title" id="bill-title"><span class="num">1</span>Billing Information</h2>
+          <div class="fields">
+            <div class="field"><label for="firstName">First name</label><input id="firstName" name="firstName" type="text" placeholder="First name" autocomplete="given-name" /><p class="err">Required</p></div>
+            <div class="field"><label for="lastName">Last name</label><input id="lastName" name="lastName" type="text" placeholder="Last name" autocomplete="family-name" /><p class="err">Required</p></div>
+            <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" /><p class="err">Enter a valid email address</p></div>
+            <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="98765 43210" autocomplete="tel" inputmode="tel" maxlength="14" /><p class="err">Enter a valid 10-digit phone number</p></div>
+            <div class="field field--full"><label for="address">Address</label><input id="address" name="address" type="text" placeholder="House / flat no., street, landmark" autocomplete="street-address" /><p class="err">Required</p></div>
+            <div class="field"><label for="city">City</label><input id="city" name="city" type="text" placeholder="Chennai" autocomplete="address-level2" /><p class="err">Required</p></div>
+
+            <div class="field"><label for="state">State</label><select id="state" name="state" autocomplete="address-level1"><option value="">Select state</option><option>Tamil Nadu</option><option>Kerala</option><option>Karnataka</option><option>Andhra Pradesh</option><option>Telangana</option><option>Maharashtra</option><option>Delhi</option><option>Puducherry</option><option>Other</option></select><p class="err">Select your state</p></div>
+            <div class="field"><label for="country">Country</label><select id="country" name="country" autocomplete="country-name"><option>India</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Singapore</option><option>Sri Lanka</option></select><p class="err">Select your country</p></div>
+            <div class="field"><label for="zip">ZIP / Postal code</label><input id="zip" name="zip" type="text" placeholder="600001" autocomplete="postal-code" inputmode="numeric" maxlength="10" /><p class="err">Enter a valid postal code</p></div>
+          </div>
+        </section>
+
+        <section class="og-card co-card" aria-labelledby="pay-title">
+          <h2 class="og-card__title" id="pay-title"><span class="num">2</span>Payment Options</h2>
+          <div class="pay-opts" role="radiogroup" aria-label="Payment method">
+            <label class="pay-opt"><input type="radio" name="payment" value="cod" checked /><span class="pay-opt__box"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span>Cash on Delivery<span class="tick"></span></span></label>
+            <label class="pay-opt"><input type="radio" name="payment" value="upi" /><span class="pay-opt__box"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l5 8-5 8M13 4l5 8-5 8"/></svg></span>UPI<span class="tick"></span></span></label>
+            <label class="pay-opt"><input type="radio" name="payment" value="gpay" /><span class="pay-opt__box"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>Google Pay<span class="tick"></span></span></label>
+            <label class="pay-opt"><input type="radio" name="payment" value="phonepe" /><span class="pay-opt__box"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>PhonePe<span class="tick"></span></span></label>
+            <label class="pay-opt"><input type="radio" name="payment" value="paytm" /><span class="pay-opt__box"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/></svg></span>Paytm<span class="tick"></span></span></label>
+            <label class="pay-opt"><input type="radio" name="payment" value="card" /><span class="pay-opt__box"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>Credit / Debit Card<span class="tick"></span></span></label>
+          </div>
+
+          <div class="pay-panel" data-panel="cod">
+            <p class="note">Pay in cash when your order arrives. Please keep the exact amount ready if possible.</p>
+          </div>
+          <div class="pay-panel" data-panel="upi" hidden>
+            <div class="fields">
+            <div class="field field--full"><label for="upiId">UPI ID</label><input id="upiId" name="upiId" type="text" placeholder="name@bank" autocomplete="off" autocapitalize="off" /><p class="err">Enter a valid UPI ID (e.g. name@bank)</p></div>
+            </div>
+          </div>
+          <div class="pay-panel" data-panel="app" hidden>
+            <p class="note" id="appNote">You'll get a payment request in the app after you place the order.</p>
+            <div class="fields">
+            <div class="field field--full"><label for="appPhone">Mobile number linked to the app</label><input id="appPhone" name="appPhone" type="tel" placeholder="98765 43210" inputmode="tel" maxlength="14" /><p class="err">Enter the 10-digit mobile number linked to your account</p></div>
+            </div>
+          </div>
+          <div class="pay-panel" data-panel="card" hidden>
+            <div class="fields">
+            <div class="field field--full"><label for="cardName">Name on card</label><input id="cardName" name="cardName" type="text" placeholder="Full name" autocomplete="cc-name" /><p class="err">Enter the name on your card</p></div>
+            <div class="field field--full"><label for="cardNo">Card number</label><input id="cardNo" name="cardNo" type="text" placeholder="0000 0000 0000 0000" autocomplete="cc-number" inputmode="numeric" maxlength="19" /><p class="err">Enter a valid 16-digit card number</p></div>
+            <div class="field"><label for="cardExp">Expiry date</label><input id="cardExp" name="cardExp" type="text" placeholder="MM / YY" autocomplete="cc-exp" inputmode="numeric" maxlength="7" /><p class="err">Enter a valid, unexpired date</p></div>
+            <div class="field"><label for="cardCvv">CVV</label><input id="cardCvv" name="cardCvv" type="password" placeholder="•••" autocomplete="cc-csc" inputmode="numeric" maxlength="4" /><p class="err">Enter the 3 or 4 digit CVV</p></div>
+            </div>
+          </div>
+          <p class="pay-error" id="payError" role="alert"></p>
+        </section>
+      </div>
+
+      <aside class="og-card sum-card og-sticky" aria-labelledby="sum-title">
+        <h2 id="sum-title">Your Order Summary</h2>
+        <ul class="co-items" id="coItems"></ul>
+        <div class="og-sum" id="coSum"></div>
+        <button type="submit" class="og-btn og-btn--block" id="placeOrder">Place order <span aria-hidden="true">→</span></button>
+        <p class="secure">🔒 Your details are only used to deliver this order.</p>
+        <a class="og-link co-edit" href="../cart/cart.html">← Edit cart</a>
+      </aside>
+    </form>
+  </main>
+
+  <script src="../shared/menu-data.js"></script>
+  <script src="../shared/cart.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

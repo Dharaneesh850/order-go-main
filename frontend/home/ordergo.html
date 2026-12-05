@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ordergo – Feast Your Senses, Fast and Fresh</title>
+  <meta name="description" content="Order restaurant food, takeaway and groceries with Ordergo.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Source+Sans+3:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css.css">
+  <link rel="stylesheet" href="../shared/ordergo.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="Ordergo home">
+        <img src="logo-10.png" alt="Order" width="180" height="53">
+        <span class="logo-go">go</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main">
+        <a class="nav-link is-active" href="ordergo.html" data-section="top">Home</a>
+        <a class="nav-link" href="../browse/searchfood.html" data-section="menu">Browse Menu</a>
+        <a class="nav-link" href="../offers/offer.html" data-section="offers">Special Offers</a>
+        <a class="nav-link" href="../menus/veg/veg.html" data-section="restaurant">Restaurant</a>
+        <a class="nav-link" href="../order/order.html" data-section="how">Track Order</a>
+       <a href="login.html"> <button class="btn btn-dark nav-login" type="button"  >
+          <img src="male-user0.png" alt="" width="31" height="27">
+          <span  > Login</span>
+        </button></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section class="container hero-wrap" aria-labelledby="heroTitle">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="location-row">
+            <img src="location0.png" alt="" width="25" height="25">
+            <span class="location-text" id="locationText">Regent Street, <u>A4</u>, A4201, Chennai</span>
+            <button class="link-btn" id="changeLocation" type="button">Change Location</button>
+          </div>
+
+          <form class="search-bar" id="searchForm" role="search" novalidate>
+            <svg class="search-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <label class="sr-only" for="searchInput">Search location</label>
+            <input id="searchInput" type="text" placeholder="Search your area, e.g. Chennai" autocomplete="off">
+            <button class="btn btn-primary" type="submit">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+              Search
+            </button>
+          </form>
+
+          <p class="hero-sub">Order Restaurant food, takeaway and groceries.</p>
+          <h1 id="heroTitle">Feast Your Senses, <span>Fast and Fresh</span></h1>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hv-inner">
+            <div class="hv-blob"></div>
+            <img class="hv-man" src="image-4-10.png" alt="Juicy burger">
+
+            <span class="hv-num n1">1</span>
+            <span class="hv-num n2">2</span>
+            <span class="hv-num n3">3</span>
+
+            <div class="notif c1">
+              <img src="notification-10.png" alt="">
+              <i class="cover"></i>
+              <img class="n-logo" src="" alt="">
+              <b class="n-title">We’ve Received your order!</b>
+              <span class="n-sub">Awaiting Restaurant acceptance</span>
+              <img class="n-icon" src="tracking0.png" alt="">
+            </div>
+            <div class="notif c2">
+              <img src="notification-11.png" alt="">
+              <i class="cover"></i>
+              <img class="n-logo" src="" alt="">
+              <b class="n-title">Order Accepted!</b>
+              <span class="n-sub">Your order will be delivered shortly</span>
+              <img class="n-icon" src="tick-box0.png" alt="">
+            </div>
+            <div class="notif c3">
+              <img src="notification-12.png" alt="">
+              <i class="cover"></i>
+              <img class="n-logo" src="" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DEALS ===================== -->
+    <section class="container section" id="offers" aria-labelledby="offersTitle">
+      <h2 class="h-bold" id="offersTitle">Up to -40% 🎊 Ordergo exclusive deals</h2>
+      <div class="deals-grid">
+        <a class="deal reveal" href="/order-go-main/frontend/menus/veg/veg.html" data-toast="Opening Geetham Veg…">
+          <img src="_9-cdab-6-d-5-f-275-b-8-d-2532-e-3878134-ddbda-10.png" alt="Geetham Veg meals">
+          <span class="deal-shade"></span>
+          <span class="deal-badge">-40%</span>
+          <span class="deal-info"><small>Restaurant</small><strong>Geetham Veg</strong></span>
+        </a>
+        <a class="deal reveal" href="/order-go-main/frontend/menus/biryani/briyani.html" data-toast="Opening SS Hyderabad…">
+          <img src="briyani0.png" alt="SS Hyderabad biryani">
+          <span class="deal-shade"></span>
+          <span class="deal-badge">-20%</span>
+          <span class="deal-info"><small>Restaurant</small><strong>SS Hyderabad</strong></span>
+        </a>
+        <a class="deal reveal" href="/order-go-main/frontend/menus/desserts/dessert.html" data-toast="Opening Dominos pizza…">
+          <img src="rectangle-80.png" alt="Dominos pizza">
+          <span class="deal-shade"></span>
+          <span class="deal-badge">-17%</span>
+          <span class="deal-info"><small>Restaurant</small><strong>Dominos pizza</strong></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== SEARCH BY FOOD ===================== -->
+    <section class="container section" id="menu" aria-labelledby="menuTitle">
+      <h2 class="h-light" id="menuTitle">Search by Food</h2>
+      <ul class="food-grid">
+        <li class="reveal"><button class="food" type="button" data-food="Dosa">
+          <span class="food-photo"><a href="/order-go-main/frontend/menus/desserts/dessert.html"><img src="image0.png" alt=""></a></span><span class="food-name">pizza</span></button></li>
+        <li class="reveal"><button class="food" type="button" data-food="Idly">
+          <span class="food-photo"><a href="/order-go-main/frontend/menus/veg/veg.html"><img src="d-9766-dd-91-cd-75416-f-4-f-65-cf-286-ca-8433-10.png" alt=""></a></span><span class="food-name">Idly</span></button></li>
+        <li class="reveal"><button class="food" type="button" data-food="Meals">
+          <span class="food-photo"><a href="/order-go-main/frontend/menus/veg/veg.html"><img class="wide" src="meals0.png" alt=""></a></span><span class="food-name">Meals</span></button></li>
+        <li class="reveal"><button class="food" type="button" data-food="Grill Chicken">
+          <span class="food-photo"><a href="/order-go-main/frontend/menus/nonveg/nonveg.html"><img src="image1.png" alt=""><img class="over" src="grill0.png" alt=""></a></span><span class="food-name">Grill Chicken</span></button></li>
+        <li class="reveal"><button class="food" type="button" data-food="Noodles">
+          <span class="food-photo"><a href="/order-go-main/frontend/menus/friedrice/friedrice.html"><img src="image2.png" alt=""></a></span><span class="food-name">Noodles</span></button></li>
+        <li class="reveal"><button class="food" type="button" data-food="Parrota">
+          <span class="food-photo"><a href="/order-go-main/frontend/menus/nonveg/nonveg.html"><img src="parotta0.png" alt=""></a></span><span class="food-name">Parrota</span></button></li>
+      </ul>
+    </section>
+
+    <!-- ===================== PROMO CARDS ===================== -->
+    <section class="container promo-stack" aria-label="Featured offers">
+      <article class="promo reveal">
+        <div class="promo-img" style="background-image:url(right0.png)"></div>
+        <div class="promo-body">
+          <h3 class="promo-title">Celebrate parties<br>with <span>Fried Chicken</span></h3>
+          <p>Get the best fried chicken smeared with a lip smacking lemon chili flavor. Check out best deals for fried chicken.</p>
+          <button class="btn btn-gradient" type="button" data-toast="Fried chicken deals coming up!">
+            Proceed to order
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <article class="promo promo-rev reveal">
+        <div class="promo-body">
+          <h3 class="promo-title">Craving Hot &amp; Spicy <span>Biryani?</span></h3>
+          <p>Pair it with delicious sides and enjoy the rich, aromatic flavors of freshly prepared biryani. Taste the perfect blend of spices, rice, and tender chicken with every bite.</p>
+         <a href="/order-go-main/frontend/menus/biryani/briyani.html"> <button class="btn btn-gradient" type="button" data-toast="Biryani deals coming up!">
+            Proceed to order
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button></a>
+        </div>
+        <div class="promo-img" style="background-image:url(right1.png)"><img src="briyani0.png" alt="Biryani"></div>
+      </article>
+    </section>
+
+    <!-- ===================== PARTNER / RIDER ===================== -->
+    <section class="container section" id="restaurant" aria-label="Partner and rider signup">
+      <div class="join-grid">
+        <article class="join reveal">
+          <img src="rectangle-81.png" alt="Chef">
+          <span class="join-shade"></span>
+          <span class="join-tab">Earn more with lower fees</span>
+          <div class="join-info">
+            <small>Signup as a business</small>
+            <h3>Partner with us</h3>
+            <button class="btn btn-primary btn-sm" type="button" data-toast="Business signup coming soon">Get Started</button>
+          </div>
+        </article>
+        <article class="join reveal">
+          <img src="rectangle-82.png" alt="Delivery rider">
+          <span class="join-shade"></span>
+          <span class="join-tab">Avail exclusive perks</span>
+          <div class="join-info">
+            <small>Signup as a rider</small>
+            <h3>Ride with us</h3>
+            <button class="btn btn-primary btn-sm" type="button" data-toast="Rider signup coming soon">Get Started</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="info-row">
+        <img class="app-badges" src="group3.svg" alt="Download on the App Store and get it on Google Play" width="502" height="96">
+        <div class="pills">
+          <span class="pill"><img src="order-completed0.png" alt="">Minimum Order: 12 GBP</span>
+          <span class="pill"><img src="motocross0.png" alt="">Delivery in 20-25 Minutes</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HOW IT WORKS ===================== -->
+    <section class="how" id="how" aria-labelledby="howTitle">
+      <div class="container">
+        <h2 class="h-orange" id="howTitle">How does it work</h2>
+        <ul class="steps">
+          <li class="reveal">
+            <div class="step-icon"><img src="group0.svg" alt="" width="86" height="112"></div>
+            <h3>Select location</h3>
+          </li>
+          <li class="reveal">
+            <div class="step-icon"><span class="menu-tile"><img src="group1.svg" alt="" width="50" height="57"></span></div>
+            <h3>Choose order</h3>
+          </li>
+          <li class="reveal">
+            <div class="step-icon"><img src="invoice0.svg" alt="" width="73" height="112"></div>
+            <h3>Pay advanced</h3>
+          </li>
+          <li class="reveal">
+            <div class="step-icon"><img src="group2.svg" alt="" width="112" height="112"></div>
+            <h3>Enjoy meals</h3>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <ul class="stats" aria-label="Ordergo in numbers">
+        <li><b data-count="546">546</b><span>Registered Riders</span></li>
+        <li><b data-count="789900">789,900</b><span>Orders Delivered</span></li>
+        <li><b data-count="690">690</b><span>Restaurants Partnered</span></li>
+        <li><b data-count="17457">17,457</b><span>Food items</span></li>
+      </ul>
+
+      <hr>
+
+      <div class="footer-main">
+        <div class="footer-links">
+          <div>
+            <h4>Company</h4>
+            <ul><li><a href="#">About us</a></li><li><a href="#">Team</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li></ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <ul><li><a href="#">Help &amp; Support</a></li><li><a href="#restaurant">Partner with us</a></li><li><a href="#restaurant">Ride with us</a></li></ul>
+          </div>
+          <div>
+            <h4>Legal</h4>
+            <ul><li><a href="#">Terms &amp; Conditions</a></li><li><a href="#">Refund &amp; Cancellation</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Cookie Policy</a></li></ul>
+          </div>
+        </div>
+
+        <div class="footer-follow">
+          <h5>FOLLOW US</h5>
+          <div class="socials">
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M13.5 22v-8h2.7l.5-3.2h-3.2V8.7c0-.9.4-1.7 1.8-1.7h1.5V4.2S15.6 4 14.4 4c-2.6 0-4.2 1.5-4.2 4.3v2.5H7.5V14h2.7v8z"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="X / Twitter"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M17.8 3h3l-6.6 7.5L22 21h-6.1l-4.8-6.2L5.6 21h-3l7-8L2 3h6.2l4.3 5.7zm-1 16.2h1.7L7.3 4.7H5.5z"/></svg></a>
+          </div>
+          <p>Receive exclusive offers in your mailbox</p>
+          <form class="subscribe" id="subscribeForm" novalidate>
+            <label class="sub-field">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>
+              <span class="sr-only">Email</span>
+              <input id="subEmail" type="email" placeholder="Enter Your email" autocomplete="email">
+            </label>
+            <button class="btn btn-gradient" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <hr>
+      <p class="copyright">All rights Reserved &nbsp;©&nbsp; Your Company, 2021</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./main.js"></script>
+  <script src="../shared/menu-data.js"></script>
+  <script src="../shared/cart.js"></script>
+</body>
+</html>

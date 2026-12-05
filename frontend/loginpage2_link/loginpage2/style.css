@@ -1,0 +1,360 @@
+/* =========================================================
+   Ordergo – Sign up page
+   Mobile-first, responsive. Breakpoints:
+     base      : phones (< 640px)         – stacked card
+     640px+    : tablets / big phones     – larger centred card
+     landscape : short phones sideways    – two-column card
+     1024px+   : DESKTOP                  – full-screen split layout
+     1600px+   : large monitors           – scaled-up split layout
+   ========================================================= */
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --orange: #fc8a06;
+  --orange-2: #f8a431;
+  --text: #111;
+  --muted: #555c60;
+  --border: #e6e6e6;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; border: 0; background: none; }
+
+/* ---------- Page + tilted orange backdrop (phones / tablets) ---------- */
+.page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px 16px;
+  overflow: hidden;
+}
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 4% -6%;
+  border-radius: 30px;
+  background: linear-gradient(232deg, var(--orange) 0%, var(--orange-2) 100%);
+  transform: rotate(2.7deg);
+  z-index: 0;
+}
+
+/* ---------- Card ---------- */
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(440px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  background: #fff;
+  border-radius: 36px;
+  padding: 24px 22px 28px;
+  gap: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
+}
+
+.hero { display: grid; place-items: center; position: relative; }
+.hero img {
+  width: auto;
+  height: clamp(150px, 26vh, 230px);
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* ---------- Brand (single line) ---------- */
+.brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 2px;
+  margin-bottom: 14px;
+}
+.brand img { height: 34px; width: auto; display: block; }
+.brand .go {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1;
+  color: var(--orange);
+  transform: translateY(-4px);
+}
+
+/* ---------- Form panel ---------- */
+.panel { width: 100%; max-width: 380px; justify-self: center; }
+
+.title {
+  font-family: "Sora", "Inter", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.title span { color: var(--orange); }
+
+.subtitle {
+  font-family: "Sora", "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  height: 48px;
+  margin-bottom: 12px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color .25s var(--ease), box-shadow .25s var(--ease);
+}
+.field img { width: 22px; height: 22px; flex-shrink: 0; }
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  outline: none;
+  font-size: 16px;               /* 16px stops iOS from zooming on focus */
+}
+.field input::placeholder { color: var(--muted); }
+.field:hover { border-color: #d6d6d6; }
+.field:focus-within {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 4px rgba(252, 138, 6, .15);
+}
+
+.remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 8px;
+  font-size: 13px;
+  color: #29a6f5;
+  cursor: pointer;
+  user-select: none;
+}
+.remember input { width: 16px; height: 16px; accent-color: var(--orange); cursor: pointer; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 50px;
+  margin-top: 8px;
+  border-radius: 10px;
+  font-family: "Sora", "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--orange), #fd9a2c);
+  box-shadow: 0 6px 16px rgba(252, 138, 6, .28);
+  transition: transform .18s var(--ease), box-shadow .25s var(--ease), filter .25s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(252, 138, 6, .38); filter: brightness(1.04); }
+.btn:active { transform: translateY(0) scale(.98); box-shadow: 0 3px 8px rgba(252, 138, 6, .3); }
+.btn:focus-visible, .link:focus-visible { outline: 3px solid rgba(252, 138, 6, .45); outline-offset: 3px; }
+.link { color: var(--orange); font-weight: 600; transition: opacity .2s; }
+.link:hover { opacity: .75; text-decoration: underline; }
+
+/* ---------- Social sign-in ---------- */
+.social { text-align: center; margin-top: 18px; }
+.social p { font-size: 14px; color: #4f4747; margin-bottom: 12px; }
+.social-row { display: flex; justify-content: center; gap: 22px; }
+.social-btn {
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform .18s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
+}
+.social-btn img { width: 24px; height: 24px; }
+.social-btn:hover { transform: translateY(-3px); border-color: var(--orange); box-shadow: 0 8px 16px rgba(0, 0, 0, .12); }
+.social-btn:active { transform: scale(.94); }
+.social-btn:focus-visible { outline: 3px solid rgba(252, 138, 6, .45); outline-offset: 3px; }
+
+/* =========================================================
+   Very small phones (≤ 360px)
+   ========================================================= */
+@media (max-width: 360px) {
+  .page { padding: 12px; }
+  .card { padding: 20px 16px 24px; border-radius: 28px; }
+  .brand img { height: 30px; }
+  .brand .go { font-size: 36px; }
+  .title { font-size: 21px; }
+  .social-row { gap: 16px; }
+}
+
+/* =========================================================
+   Tablets / large phones (≥ 640px) – bigger centred card
+   ========================================================= */
+@media (min-width: 640px) {
+  .page { padding: 40px 24px; }
+  .page::before { inset: 6% -3%; }
+  .card {
+    width: min(560px, 100%);
+    padding: 36px 48px 40px;
+    gap: 18px;
+    border-radius: 40px 90px 80px 40px;
+  }
+  .hero img { height: clamp(190px, 28vh, 280px); }
+  .panel { max-width: 420px; }
+  .title { font-size: 28px; }
+  .subtitle { font-size: 15px; }
+  .field { height: 52px; }
+}
+
+/* =========================================================
+   Phones / small tablets held sideways – two columns
+   ========================================================= */
+@media (min-width: 640px) and (max-width: 1023px) and (orientation: landscape) {
+  .page { padding: 24px; }
+  .card {
+    width: min(900px, 100%);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 28px 40px 28px 28px;
+    gap: 28px;
+  }
+  .hero img { height: clamp(220px, 60vh, 380px); }
+}
+
+/* =========================================================
+   DESKTOP (≥ 1024px) – full-screen split layout
+   Left : orange hero with the chef
+   Right: white form panel with rounded inner edge
+   ========================================================= */
+@media (min-width: 1024px) {
+  .page {
+    display: block;
+    padding: 0;
+    background: linear-gradient(232deg, var(--orange) 0%, var(--orange-2) 100%);
+  }
+  .page::before { display: none; }
+
+  .card {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* --- Left: hero --- */
+  .hero {
+    padding: clamp(24px, 4vh, 56px) clamp(24px, 4vw, 72px);
+    overflow: hidden;
+  }
+  .hero::before,
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .hero::before {                                   /* soft glow disc */
+    width: min(78%, 74vh);
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, .22);
+  }
+  .hero::after {                                    /* thin outer ring */
+    width: min(100%, 94vh);
+    aspect-ratio: 1;
+    border: 2px solid rgba(255, 255, 255, .28);
+  }
+  .hero img {
+    position: relative;
+    z-index: 1;
+    height: clamp(360px, 78vh, 820px);
+    filter: drop-shadow(0 22px 28px rgba(0, 0, 0, .22));
+  }
+
+  /* --- Right: form --- */
+  .panel {
+    max-width: none;
+    justify-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #fff;
+    border-radius: clamp(48px, 6vw, 96px) 0 0 clamp(48px, 6vw, 96px);
+    padding-block: clamp(24px, 5vh, 64px);
+    padding-inline: max(48px, calc((100% - 480px) / 2));
+    box-shadow: -18px 0 50px rgba(0, 0, 0, .12);
+  }
+
+  .brand { margin-bottom: clamp(12px, 2.4vh, 26px); }
+  .brand img { height: clamp(34px, 5vh, 46px); }
+  .brand .go { font-size: clamp(40px, 6vh, 56px); }
+
+  .title { font-size: clamp(28px, 4.2vh, 38px); margin-bottom: 8px; }
+  .subtitle { font-size: 16px; margin-bottom: clamp(14px, 2.6vh, 26px); }
+
+  .field { height: clamp(46px, 6.4vh, 58px); margin-bottom: clamp(10px, 1.8vh, 16px); border-radius: 12px; }
+  .field img { width: 24px; height: 24px; }
+
+  .remember { font-size: 14px; margin: 4px 0 clamp(6px, 1.2vh, 12px); }
+  .btn { height: clamp(48px, 6.4vh, 56px); font-size: 16px; border-radius: 12px; }
+
+  .social { margin-top: clamp(16px, 3vh, 30px); }
+  .social-btn { width: 50px; height: 50px; }
+}
+
+/* =========================================================
+   Large monitors (≥ 1600px)
+   ========================================================= */
+@media (min-width: 1600px) {
+  .panel { padding-inline: max(64px, calc((100% - 540px) / 2)); }
+  .brand img { height: 50px; }
+  .brand .go { font-size: 60px; }
+  .title { font-size: 42px; }
+  .subtitle { font-size: 18px; }
+  .field input { font-size: 17px; }
+}
+
+/* ---------- Short desktop windows: keep everything on screen ---------- */
+@media (min-width: 1024px) and (max-height: 640px) {
+  .hero img { height: clamp(280px, 80vh, 820px); }
+  .social p { margin-bottom: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+.form-msg { min-height: 18px; margin: 4px 0 0; font-size: 13px; color: #e5484d; }
+button.btn#signupContinue { border: 0; font: inherit; }

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ordergo – Verify OTP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./login.css">
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+
+      <div class="hero">
+        <img src="image-60.png" alt="Chef welcoming you" />
+      </div>
+
+      <div class="panel">
+        <div class="brand">
+          <img src="logo-10.png" alt="Order" />
+          <span class="go">go</span>
+        </div>
+
+        <h1 class="title">Verify your <span>OTP!</span></h1>
+        <p class="subtitle">
+          Enter the 6-digit code sent to <b id="phoneText">your phone</b>
+          <a class="link" href="login.html">Change</a>
+        </p>
+
+        <form id="otpForm" novalidate>
+          <div class="otp-row" id="otpRow">
+            <input class="otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" />
+            <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+            <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+            <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+            <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+            <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+          </div>
+
+          <p class="msg" id="msg" role="status" aria-live="polite"></p>
+
+          <button class="btn" id="verifyBtn" type="submit" disabled>Verify &amp; Continue <span class="arrow">→</span></button>
+
+          <p class="resend">
+            <span id="timerText">Resend code in <b id="sec">30</b>s</span>
+            <button class="link" id="resendBtn" type="button" hidden>Resend OTP</button>
+          </p>
+        </form>
+
+        <a class="back" href="login.html">← Back to login</a>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    const boxes = [...document.querySelectorAll('.otp-box')];
+    const row = document.getElementById('otpRow');
+    const form = document.getElementById('otpForm');
+    const btn = document.getElementById('verifyBtn');
+    const msg = document.getElementById('msg');
+    const sec = document.getElementById('sec');
+    const timerText = document.getElementById('timerText');
+    const resendBtn = document.getElementById('resendBtn');
+    const RESEND_SECONDS = 30;
+
+    // Show the phone number saved by the login page (masked)
+    try {
+      const p = sessionStorage.getItem('ordergo_phone');
+      if (p) document.getElementById('phoneText').textContent = p.replace(/.(?=.{3})/g, (c, i) => (i < 2 ? c : '•'));
+    } catch (e) {}
+
+    const code = () => boxes.map(b => b.value).join('');
+
+    function refresh() {
+      boxes.forEach(b => b.classList.toggle('filled', !!b.value));
+      btn.disabled = code().length !== 6;
+      row.classList.remove('error');
+      msg.textContent = '';
+    }
+
+    boxes.forEach((box, i) => {
+      box.addEventListener('input', () => {
+        box.value = box.value.replace(/\D/g, '').slice(-1);
+        if (box.value && i < boxes.length - 1) boxes[i + 1].focus();
+        refresh();
+        if (code().length === 6) form.requestSubmit();   // auto-verify when complete
+      });
+      box.addEventListener('keydown', e => {
+        if (e.key === 'Backspace' && !box.value && i > 0) { boxes[i - 1].focus(); boxes[i - 1].value = ''; refresh(); }
+        if (e.key === 'ArrowLeft' && i > 0) boxes[i - 1].focus();
+        if (e.key === 'ArrowRight' && i < boxes.length - 1) boxes[i + 1].focus();
+      });
+      box.addEventListener('focus', () => box.select());
+      box.addEventListener('paste', e => {
+        e.preventDefault();
+        const digits = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6);
+        digits.split('').forEach((d, k) => { boxes[k].value = d; });
+        boxes[Math.min(digits.length, 5)].focus();
+        refresh();
+        if (digits.length === 6) form.requestSubmit();
+      });
+    });
+
+    // ----- Verify -----
+    // TODO: replace this block with your real API call, e.g.
+    // const res = await fetch('/api/verify-otp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({code: code()})});
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (code().length !== 6 || btn.dataset.busy) return;
+      btn.dataset.busy = '1'; btn.disabled = true; btn.firstChild.textContent = 'Verifying… ';
+      await new Promise(r => setTimeout(r, 700));                 // fake network delay
+      const ok = code().length === 6;                              // demo: any 6-digit OTP is accepted
+      delete btn.dataset.busy; btn.firstChild.textContent = 'Verify & Continue ';
+      if (ok) {
+        msg.className = 'msg ok'; msg.textContent = 'Verified! Opening Ordergo…';
+        try {
+          var pend = {};
+          try { pend = JSON.parse(sessionStorage.getItem('ordergo_pending') || '{}') || {}; } catch (x) {}
+          OrderGo.login({ phone: sessionStorage.getItem('ordergo_phone') || '', name: pend.name || '', email: pend.email || '' });
+          sessionStorage.removeItem('ordergo_pending');
+        } catch (err) {}
+        setTimeout(() => { window.location.href = 'ordergo.html'; }, 700);
+      } else {
+        msg.className = 'msg'; msg.textContent = 'Wrong code, please try again.';
+        row.classList.add('error'); btn.disabled = false;
+        boxes.forEach(b => b.value = ''); boxes[0].focus();
+        setTimeout(() => row.classList.remove('error'), 400);
+        btn.disabled = true;
+      }
+    });
+
+    // ----- Resend timer -----
+    let t, left;
+    function startTimer() {
+      left = RESEND_SECONDS; sec.textContent = left;
+      timerText.hidden = false; resendBtn.hidden = true;
+      clearInterval(t);
+      t = setInterval(() => {
+        sec.textContent = --left;
+        if (left <= 0) { clearInterval(t); timerText.hidden = true; resendBtn.hidden = false; }
+      }, 1000);
+    }
+    resendBtn.addEventListener('click', () => {
+      boxes.forEach(b => b.value = ''); refresh(); boxes[0].focus();
+      msg.className = 'msg ok'; msg.textContent = 'A new code has been sent.';
+      startTimer();   // TODO: call your resend-OTP API here
+    });
+
+    startTimer();
+    boxes[0].focus();
+  </script>
+  <script src="../shared/cart.js"></script>
+</body>
+</html>

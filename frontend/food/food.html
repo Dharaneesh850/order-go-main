@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ordergo | Food Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../browse/style.css" />
+  <link rel="stylesheet" href="../shared/ordergo.css" />
+</head>
+<body id="top" data-page="">
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="../home/ordergo.html" aria-label="Ordergo home">
+        <img src="../browse/logo-10.png" alt="Order" />
+        <span>go</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Main">
+        <a href="../home/ordergo.html">Home</a>
+        <a href="../browse/searchfood.html" class="is-active" aria-current="page">Browse Menu</a>
+        <a href="../offers/offer.html">Special Offers</a>
+        <a href="../menus/veg/veg.html">Restaurant</a>
+        <a href="../order/order.html">Track Order</a>
+      </nav>
+
+      <a class="login" href="../home/login.html">
+        <img src="../browse/male-user0.png" alt="" />
+        Login
+      </a>
+    </div>
+  </header>
+
+  <main class="og-page">
+    <nav class="og-crumbs" aria-label="Breadcrumb" id="crumbs"><a href="../home/ordergo.html">Home</a> / <a href="../browse/searchfood.html">Menu</a> / <span aria-current="page">Food</span></nav>
+    <div id="foodRoot" style="margin-top:22px"></div>
+  </main>
+
+  <script src="../shared/menu-data.js"></script>
+  <script src="../shared/cart.js"></script>
+  <script src="food.js"></script>
+</body>
+</html>

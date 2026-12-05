@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ordergo – Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./login.css">
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+
+      <div class="hero">
+        <img src="image-60.png" alt="Chef welcoming you" />
+      </div>
+
+      <div class="panel">
+        <div class="brand">
+          <img src="logo-10.png" alt="Order" />
+          <span class="go">go</span>
+        </div>
+
+        <h1 class="title">Login your <span>Order</span></h1>
+
+        <form id="loginForm" novalidate>
+          <label class="field">
+            <img src="arcticons-phone0.svg" alt="" />
+            <input type="tel" name="phone" placeholder="Phone Number" autocomplete="tel" inputmode="numeric" maxlength="14" />
+          </label>
+          <p class="or-line"><span>or sign in with details</span></p>
+          <label class="field">
+            <input type="text" name="name" placeholder="Name" autocomplete="name" maxlength="60" />
+          </label>
+          <label class="field">
+            <input type="email" name="email" placeholder="Email" autocomplete="email" maxlength="80" />
+          </label>
+          <label class="field">
+            <input type="password" name="password" placeholder="Password" autocomplete="current-password" maxlength="64" />
+          </label>
+
+          <p class="msg" id="loginMsg" role="alert" aria-live="polite"></p>
+
+          <button class="btn" type="submit">Continue</button>
+
+          <p class="signup">Don't have an account? <a class="link" href="/order-go-main/frontend/loginpage2_link/loginpage2/loginmain.html">Sign up</a></p>
+        </form>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="../shared/cart.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById("loginForm");
+      var msg = document.getElementById("loginMsg");
+      var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      function mark(input, bad) { input.closest(".field").style.borderColor = bad ? "#e5484d" : ""; }
+      function fail(input, text) { mark(input, true); msg.textContent = text; input.focus(); }
+      [].forEach.call(form.querySelectorAll("input"), function (i) {
+        i.addEventListener("input", function () { mark(i, false); msg.textContent = ""; });
+      });
+      form.phone.addEventListener("input", function () { this.value = this.value.replace(/[^\d+\s-]/g, ""); });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        msg.textContent = "";
+        var phone = form.phone.value.replace(/\D/g, "").slice(-10);
+        var name = form.name.value.trim();
+        var email = form.email.value.trim();
+        var password = form.password.value;
+        var hasPhone = form.phone.value.replace(/\D/g, "").length > 0;
+        var hasDetails = !!(name || email || password);
+
+        if (!hasPhone && !hasDetails) { fail(form.phone, "Enter your mobile number, or your name, email & password."); return; }
+
+        /* Case 1: mobile number given -> OTP, then home */
+        if (hasPhone) {
+          if (phone.length !== 10) { fail(form.phone, "Enter a valid 10-digit mobile number."); return; }
+          if (email && !EMAIL_RE.test(email)) { fail(form.email, "Enter a valid email address."); return; }
+          try {
+            sessionStorage.setItem("ordergo_phone", phone);
+            /* keep any name / email typed here so they get saved to the profile after OTP */
+            sessionStorage.setItem("ordergo_pending", JSON.stringify({ name: name, email: email }));
+          } catch (err) {}
+          window.location.href = "otp.html";
+          return;
+        }
+
+        /* Case 2: no mobile number -> name + email + password, straight to home */
+        if (name.length < 2) { fail(form.name, "Please enter your name."); return; }
+        if (!EMAIL_RE.test(email)) { fail(form.email, "Enter a valid email address."); return; }
+        if (password.length < 6) { fail(form.password, "Password must be at least 6 characters."); return; }
+        try { OrderGo.login({ name: name, email: email }); } catch (err) {}
+        try { sessionStorage.removeItem("ordergo_pending"); } catch (err) {}
+        window.location.href = "ordergo.html";
+      });
+    })();
+  </script>
+</body>
+</html>

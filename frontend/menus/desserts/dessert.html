@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ordergo | Desserts menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../../shared/ordergo.css" />
+</head>
+<body id="top">
+
+  <!-- icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-bookmark" viewBox="0 0 20 22">
+      <path d="M13.6025 1.77173H5.80647C4.0839 1.77173 2.68481 3.31354 2.68481 5.19207V17.6772C2.68481 19.2722 3.72806 19.9456 5.00584 19.1747L8.95239 16.7734C9.37292 16.5164 10.0522 16.5164 10.4647 16.7734L14.4112 19.1747C15.689 19.9545 16.7323 19.281 16.7323 17.6772V5.19207C16.7242 3.31354 15.3251 1.77173 13.6025 1.77173Z" fill="var(--bm-fill, none)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+      <path d="M7.48047 8.01929C8.91999 8.59525 10.4889 8.59525 11.9284 8.01929" fill="none" stroke="var(--bm-smile, currentColor)" stroke-width="1.6" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 14 13"><path d="M7.62665 0.408781L9.17367 3.38948C9.28765 3.60543 9.50518 3.7554 9.75606 3.78873L13.231 4.27396C13.4339 4.30129 13.6181 4.40393 13.7425 4.56056C13.8655 4.7152 13.9183 4.91116 13.8884 5.10378C13.8641 5.26375 13.7855 5.41172 13.6653 5.52503L11.1474 7.8652C10.9632 8.02849 10.8798 8.27044 10.9243 8.50706L11.5442 11.797C11.6103 12.1943 11.3357 12.5689 10.9243 12.6442C10.7547 12.6702 10.581 12.6428 10.4281 12.5682L7.32851 11.0199C7.09847 10.9085 6.82673 10.9085 6.59669 11.0199L3.49709 12.5682C3.11624 12.7622 2.64435 12.6302 2.43239 12.2703C2.35385 12.127 2.32605 11.9637 2.35177 11.8044L2.97169 8.51372C3.01617 8.27777 2.93207 8.03449 2.7486 7.87119L0.230695 5.53236C-0.0688407 5.25508 -0.0778755 4.79851 0.21054 4.51124C0.216795 4.50524 0.223745 4.49858 0.230695 4.49191C0.350231 4.37527 0.507296 4.30129 0.676871 4.28196L4.15176 3.79606C4.40195 3.76207 4.61948 3.61343 4.73415 3.39615L6.22558 0.408781C6.35832 0.152836 6.63353 -0.00646392 6.93237 0.000201325H7.0255C7.28472 0.0301949 7.51059 0.184162 7.62665 0.408781" fill="#F8D149" /></symbol>
+    <symbol id="i-scooter" viewBox="0 0 18 15" fill="currentColor"><path d="M14.8507 7.69969C15.5973 7.69969 16.2796 7.93976 16.8576 8.35133V4.26998C16.8576 3.32681 16.1351 2.55513 15.2521 2.55513H10.2029L9.35194 1.64626L10.2029 0.737386C10.3634 0.565901 10.3634 0.300099 10.2029 0.128614C10.0423 -0.0428713 9.79345 -0.0428713 9.6329 0.128614L7.36113 2.55513C7.20059 2.72661 7.20059 2.99242 7.36113 3.1639C7.52168 3.33539 7.77053 3.33539 7.93108 3.1639L8.78199 2.25503L9.6329 3.1639V5.12741C9.6329 6.07058 8.91043 6.84226 8.02741 6.84226H7.59393C8.35654 7.75113 8.83016 8.95153 8.83016 10.272C8.83016 10.5635 8.79805 10.8464 8.75791 11.1294H11.2785C11.4792 9.20876 12.9964 7.69969 14.8507 7.69969Z"/><path d="M14.8506 8.55713C13.3013 8.55713 12.041 9.90329 12.041 11.5581C12.041 13.213 13.3013 14.5591 14.8506 14.5591C16.3999 14.5591 17.6602 13.213 17.6602 11.5581C17.6602 9.90329 16.3999 8.55713 14.8506 8.55713ZM14.8506 12.8443C14.1843 12.8443 13.6465 12.2698 13.6465 11.5581C13.6465 10.8465 14.1843 10.272 14.8506 10.272C15.5169 10.272 16.0547 10.8465 16.0547 11.5581C16.0547 12.2698 15.5169 12.8443 14.8506 12.8443Z"/><path d="M2.40821 5.12745H6.42194C6.42194 4.18428 5.69947 3.4126 4.81645 3.4126H2.40821C1.9667 3.4126 1.60547 3.79844 1.60547 4.27002C1.60547 4.75018 1.9667 5.12745 2.40821 5.12745Z"/><path d="M7.08824 9.26023L6.94374 8.85724L7.69029 8.55714C7.32103 7.64827 6.66278 6.91946 5.83595 6.4736L5.51486 7.23671L5.14559 7.05665L5.46669 6.28496C5.02518 6.1049 4.52748 5.98486 4.01372 5.98486C3.58827 5.98486 3.17887 6.07918 2.79355 6.20779L3.06649 6.98805L2.68919 7.14239L2.40823 6.35356C1.55732 6.74797 0.874992 7.45106 0.457565 8.33421L1.17201 8.67718L1.00343 9.0716L0.280961 8.72863C0.104357 9.20021 0 9.72324 0 10.272C0 10.7264 0.0883019 11.1637 0.208714 11.5753L0.939211 11.2838L1.08371 11.6867L0.337153 11.9868C0.706415 12.8957 1.36467 13.6245 2.19149 14.0704L2.51259 13.3073L2.88185 13.4873L2.56076 14.259C3.01832 14.4477 3.50799 14.5591 4.02175 14.5591C4.44721 14.5591 4.85661 14.4648 5.24192 14.3362L4.96096 13.5559L5.33825 13.4016L5.61921 14.199C6.47012 13.8046 7.15246 13.1015 7.56988 12.2183L6.85544 11.8754L7.02402 11.481L7.74649 11.8239C7.92309 11.3352 8.02745 10.8122 8.02745 10.2634C8.02745 9.80898 7.93915 9.3717 7.81873 8.96013L7.08824 9.26023ZM4.93688 12.6556C3.70868 13.1958 2.29585 12.5785 1.79012 11.2666C1.28439 9.95474 1.86237 8.44568 3.09057 7.9055C4.31877 7.36532 5.7316 7.98267 6.23733 9.29453C6.75108 10.6064 6.16508 12.1069 4.93688 12.6556Z"/></symbol>
+  </svg>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="#top" aria-label="Ordergo home">
+        <img src="logo-10.png" alt="Order" />
+        <span>go</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Main">
+        <a href="../../home/ordergo.html">Home</a>
+        <a href="../../browse/searchfood.html">Browse Menu</a>
+        <a href="../../offers/offer.html">Special Offers</a>
+        <a href="../../menus/veg/veg.html" class="is-active" aria-current="page">Restaurant</a>
+        <a href="../../order/order.html">Track Order</a>
+      </nav>
+
+      <a class="login" href="../../home/login.html">
+        <img src="male-user0.png" alt="" />
+        Login
+      </a>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="location">
+      <img src="location0.png" alt="" class="location__pin" />
+      <p>Regent Street, <u>A4</u>, A4201, Chennai</p>
+      <button type="button" class="link-btn">Change Location</button>
+    </div>
+
+    <div class="title-row" id="offers">
+      <h1>All Offers from McDonald’s East Chennai</h1>
+      <label class="search">
+        <img src="search-more0.png" alt="" />
+        <input type="search" id="search" placeholder="Search from menu..." autocomplete="off" />
+      </label>
+    </div>
+
+    <div class="chips" role="group" aria-label="Categories">
+     <a href="../../offers/offer.html"><button type="button" class="chip" aria-pressed="false">Offers</button></a>
+     <a href="../../menus/veg/veg.html"> <button type="button" class="chip" aria-pressed="false">Veg</button></a>
+     <a href="../../menus/nonveg/nonveg.html"><button type="button" class="chip" aria-pressed="false">Non Veg</button></a>
+     <a href="../../menus/friedrice/friedrice.html"> <button type="button" class="chip" aria-pressed="false">Fried Rice</button></a>
+      <a href="../biryani/briyani.html"><button type="button" class="chip" aria-pressed="false">Briyani</button></a>
+     <a href="#"> <button type="button" class="chip is-selected" aria-pressed="true">Desserts</button></a>
+    </div>
+
+    <h2 class="section-title" id="menu">Desserts</h2>
+
+    <div class="grid" id="grid">
+        <article class="card" data-id="desserts-chocochip-waffle" data-price="150" data-name="chocochip waffle">
+          <div class="card__media">
+            <img src="chocochip-waffle.png" alt="Chocochip Waffle" loading="lazy" />
+            <span class="tag">Promoted</span>
+            <button class="bookmark" type="button" aria-pressed="false" aria-label="Save Chocochip Waffle">
+              <svg width="18" height="20"><use href="#i-bookmark" /></svg>
+            </button>
+            <span class="rating">4.3 <svg width="12" height="11"><use href="#i-star" /></svg></span>
+            <span class="eta"><svg width="16" height="13"><use href="#i-scooter" /></svg>25 mins</span>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3>Chocochip Waffle</h3>
+              <p class="cuisine">Warm crispy waffle with chocolate chips and sy…</p>
+              <p class="price">Price <strong>₹150</strong></p>
+            </div>
+            <div class="action">
+              <button class="add" type="button">ADD</button>
+              <div class="stepper" hidden>
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="Remove one Chocochip Waffle">&minus;</button>
+                <span class="stepper__qty" aria-live="polite">1</span>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="Add one more Chocochip Waffle">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="desserts-chocolate-bento-cake" data-price="199" data-name="chocolate bento cake">
+          <div class="card__media">
+            <img src="chocolate-bento-cake.png" alt="Chocolate Bento Cake" loading="lazy" />
+            <span class="tag">Promoted</span>
+            <button class="bookmark" type="button" aria-pressed="false" aria-label="Save Chocolate Bento Cake">
+              <svg width="18" height="20"><use href="#i-bookmark" /></svg>
+            </button>
+            <span class="rating">4.3 <svg width="12" height="11"><use href="#i-star" /></svg></span>
+            <span class="eta"><svg width="16" height="13"><use href="#i-scooter" /></svg>25 mins</span>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3>Chocolate Bento Cake</h3>
+              <p class="cuisine">Soft mini chocolate cake with a rich ganache f…</p>
+              <p class="price">Price <strong>₹199</strong></p>
+            </div>
+            <div class="action">
+              <button class="add" type="button">ADD</button>
+              <div class="stepper" hidden>
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="Remove one Chocolate Bento Cake">&minus;</button>
+                <span class="stepper__qty" aria-live="polite">1</span>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="Add one more Chocolate Bento Cake">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="desserts-chocochips-ice-cream" data-price="120" data-name="chocochips ice cream">
+          <div class="card__media">
+            <img src="chocochips-ice-cream.png" alt="Chocochips Ice Cream" loading="lazy" />
+            <span class="tag">Promoted</span>
+            <button class="bookmark" type="button" aria-pressed="false" aria-label="Save Chocochips Ice Cream">
+              <svg width="18" height="20"><use href="#i-bookmark" /></svg>
+            </button>
+            <span class="rating">4.3 <svg width="12" height="11"><use href="#i-star" /></svg></span>
+            <span class="eta"><svg width="16" height="13"><use href="#i-scooter" /></svg>25 mins</span>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3>Chocochips Ice Cream</h3>
+              <p class="cuisine">Creamy vanilla ice cream packed with chocolate…</p>
+              <p class="price">Price <strong>₹120</strong></p>
+            </div>
+            <div class="action">
+              <button class="add" type="button">ADD</button>
+              <div class="stepper" hidden>
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="Remove one Chocochips Ice Cream">&minus;</button>
+                <span class="stepper__qty" aria-live="polite">1</span>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="Add one more Chocochips Ice Cream">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="desserts-sitaphal-ice-cream" data-price="130" data-name="sitaphal ice cream">
+          <div class="card__media">
+            <img src="sitaphal-ice-cream.png" alt="Sitaphal Ice Cream" loading="lazy" />
+            <span class="tag">Promoted</span>
+            <button class="bookmark" type="button" aria-pressed="false" aria-label="Save Sitaphal Ice Cream">
+              <svg width="18" height="20"><use href="#i-bookmark" /></svg>
+            </button>
+            <span class="rating">4.3 <svg width="12" height="11"><use href="#i-star" /></svg></span>
+            <span class="eta"><svg width="16" height="13"><use href="#i-scooter" /></svg>25 mins</span>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3>Sitaphal Ice Cream</h3>
+              <p class="cuisine">Fresh custard-apple ice cream, naturally sweet…</p>
+              <p class="price">Price <strong>₹130</strong></p>
+            </div>
+            <div class="action">
+              <button class="add" type="button">ADD</button>
+              <div class="stepper" hidden>
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="Remove one Sitaphal Ice Cream">&minus;</button>
+                <span class="stepper__qty" aria-live="polite">1</span>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="Add one more Sitaphal Ice Cream">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="desserts-mothi-laddu" data-price="90" data-name="mothi laddu">
+          <div class="card__media">
+            <img src="mothi-laddu.png" alt="Mothi Laddu" loading="lazy" />
+            <span class="tag">Promoted</span>
+            <button class="bookmark" type="button" aria-pressed="false" aria-label="Save Mothi Laddu">
+              <svg width="18" height="20"><use href="#i-bookmark" /></svg>
+            </button>
+            <span class="rating">4.3 <svg width="12" height="11"><use href="#i-star" /></svg></span>
+            <span class="eta"><svg width="16" height="13"><use href="#i-scooter" /></svg>25 mins</span>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3>Mothi Laddu</h3>
+              <p class="cuisine">Traditional melt-in-mouth boondi laddu with gh…</p>
+              <p class="price">Price <strong>₹90</strong></p>
+            </div>
+            <div class="action">
+              <button class="add" type="button">ADD</button>
+              <div class="stepper" hidden>
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="Remove one Mothi Laddu">&minus;</button>
+                <span class="stepper__qty" aria-live="polite">1</span>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="Add one more Mothi Laddu">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="desserts-angoor-jamoon" data-price="110" data-name="angoor jamoon">
+          <div class="card__media">
+            <img src="angoor-jamoon.png" alt="Angoor Jamoon" loading="lazy" />
+            <span class="tag">Promoted</span>
+            <button class="bookmark" type="button" aria-pressed="false" aria-label="Save Angoor Jamoon">
+              <svg width="18" height="20"><use href="#i-bookmark" /></svg>
+            </button>
+            <span class="rating">4.3 <svg width="12" height="11"><use href="#i-star" /></svg></span>
+            <span class="eta"><svg width="16" height="13"><use href="#i-scooter" /></svg>25 mins</span>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3>Angoor Jamoon</h3>
+              <p class="cuisine">Soft, syrup-soaked gulab jamun in a sweet card…</p>
+              <p class="price">Price <strong>₹110</strong></p>
+            </div>
+            <div class="action">
+              <button class="add" type="button">ADD</button>
+              <div class="stepper" hidden>
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="Remove one Angoor Jamoon">&minus;</button>
+                <span class="stepper__qty" aria-live="polite">1</span>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="Add one more Angoor Jamoon">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="desserts-gulab-jamun" data-price="90" data-name="gulab jamun">
+          <div class="card__media">
+            <img src="gulab-jamun.jpg" alt="Gulab Jamun" loading="lazy" />
+            <span class="tag">New</span>
+            <button class="bookmark" type="button" aria-pressed="false" aria-label="Save Gulab Jamun">
+              <svg width="18" height="20"><use href="#i-bookmark" /></svg>
+            </button>
+            <span class="rating">4.1 <svg width="12" height="11"><use href="#i-star" /></svg></span>
+            <span class="eta"><svg width="16" height="13"><use href="#i-scooter" /></svg>20 mins</span>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3>Gulab Jamun</h3>
+              <p class="cuisine">Soft milk dumplings soaked in warm rose-…</p>
+              <p class="price">Price <strong>₹90</strong></p>
+            </div>
+            <div class="action">
+              <button class="add" type="button">ADD</button>
+              <div class="stepper" hidden>
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="Remove one Gulab Jamun">&minus;</button>
+                <span class="stepper__qty" aria-live="polite">1</span>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="Add one more Gulab Jamun">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="desserts-rasmalai" data-price="130" data-name="rasmalai">
+          <div class="card__media">
+            <img src="rasmalai.jpg" alt="Rasmalai" loading="lazy" />
+            <span class="tag">New</span>
+            <button class="bookmark" type="button" aria-pressed="false" aria-label="Save Rasmalai">
+              <svg width="18" height="20"><use href="#i-bookmark" /></svg>
+            </button>
+            <span class="rating">4.4 <svg width="12" height="11"><use href="#i-star" /></svg></span>
+            <span class="eta"><svg width="16" height="13"><use href="#i-scooter" /></svg>25 mins</span>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3>Rasmalai</h3>
+              <p class="cuisine">Spongy cottage cheese discs floating in…</p>
+              <p class="price">Price <strong>₹130</strong></p>
+            </div>
+            <div class="action">
+              <button class="add" type="button">ADD</button>
+              <div class="stepper" hidden>
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="Remove one Rasmalai">&minus;</button>
+                <span class="stepper__qty" aria-live="polite">1</span>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="Add one more Rasmalai">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="desserts-brownie-with-ice-cream" data-price="170" data-name="brownie with ice cream">
+          <div class="card__media">
+            <img src="brownie-with-ice-cream.jpg" alt="Brownie with Ice Cream" loading="lazy" />
+            <span class="tag">New</span>
+            <button class="bookmark" type="button" aria-pressed="false" aria-label="Save Brownie with Ice Cream">
+              <svg width="18" height="20"><use href="#i-bookmark" /></svg>
+            </button>
+            <span class="rating">4.2 <svg width="12" height="11"><use href="#i-star" /></svg></span>
+            <span class="eta"><svg width="16" height="13"><use href="#i-scooter" /></svg>30 mins</span>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3>Brownie with Ice Cream</h3>
+              <p class="cuisine">Warm fudgy chocolate brownie topped with…</p>
+              <p class="price">Price <strong>₹170</strong></p>
+            </div>
+            <div class="action">
+              <button class="add" type="button">ADD</button>
+              <div class="stepper" hidden>
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="Remove one Brownie with Ice Cream">&minus;</button>
+                <span class="stepper__qty" aria-live="polite">1</span>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="Add one more Brownie with Ice Cream">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="desserts-kulfi" data-price="80" data-name="kulfi">
+          <div class="card__media">
+            <img src="kulfi.jpg" alt="Kulfi" loading="lazy" />
+            <span class="tag">New</span>
+            <button class="bookmark" type="button" aria-pressed="false" aria-label="Save Kulfi">
+              <svg width="18" height="20"><use href="#i-bookmark" /></svg>
+            </button>
+            <span class="rating">4.5 <svg width="12" height="11"><use href="#i-star" /></svg></span>
+            <span class="eta"><svg width="16" height="13"><use href="#i-scooter" /></svg>25 mins</span>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3>Kulfi</h3>
+              <p class="cuisine">Traditional creamy pistachio-malai kulfi…</p>
+              <p class="price">Price <strong>₹80</strong></p>
+            </div>
+            <div class="action">
+              <button class="add" type="button">ADD</button>
+              <div class="stepper" hidden>
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="Remove one Kulfi">&minus;</button>
+                <span class="stepper__qty" aria-live="polite">1</span>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="Add one more Kulfi">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="desserts-payasam" data-price="100" data-name="payasam">
+          <div class="card__media">
+            <img src="payasam.jpg" alt="Payasam" loading="lazy" />
+            <span class="tag">New</span>
+            <button class="bookmark" type="button" aria-pressed="false" aria-label="Save Payasam">
+              <svg width="18" height="20"><use href="#i-bookmark" /></svg>
+            </button>
+            <span class="rating">4.3 <svg width="12" height="11"><use href="#i-star" /></svg></span>
+            <span class="eta"><svg width="16" height="13"><use href="#i-scooter" /></svg>20 mins</span>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3>Payasam</h3>
+              <p class="cuisine">Warm vermicelli payasam with ghee roaste…</p>
+              <p class="price">Price <strong>₹100</strong></p>
+            </div>
+            <div class="action">
+              <button class="add" type="button">ADD</button>
+              <div class="stepper" hidden>
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="Remove one Payasam">&minus;</button>
+                <span class="stepper__qty" aria-live="polite">1</span>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="Add one more Payasam">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="desserts-strawberry-cheesecake" data-price="180" data-name="strawberry cheesecake">
+          <div class="card__media">
+            <img src="strawberry-cheesecake.jpg" alt="Strawberry Cheesecake" loading="lazy" />
+            <span class="tag">New</span>
+            <button class="bookmark" type="button" aria-pressed="false" aria-label="Save Strawberry Cheesecake">
+              <svg width="18" height="20"><use href="#i-bookmark" /></svg>
+            </button>
+            <span class="rating">4.6 <svg width="12" height="11"><use href="#i-star" /></svg></span>
+            <span class="eta"><svg width="16" height="13"><use href="#i-scooter" /></svg>30 mins</span>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3>Strawberry Cheesecake</h3>
+              <p class="cuisine">Creamy baked cheesecake with a fresh str…</p>
+              <p class="price">Price <strong>₹180</strong></p>
+            </div>
+            <div class="action">
+              <button class="add" type="button">ADD</button>
+              <div class="stepper" hidden>
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="Remove one Strawberry Cheesecake">&minus;</button>
+                <span class="stepper__qty" aria-live="polite">1</span>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="Add one more Strawberry Cheesecake">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+    </div>
+    <p class="empty" id="empty" hidden>No dishes match your search. Try a different name.</p>
+  </main>
+
+  <button type="button" class="to-top" id="toTop" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+  <script src="../../shared/menu-data.js"></script>
+  <script src="../../shared/cart.js"></script>
+</body>
+</html>

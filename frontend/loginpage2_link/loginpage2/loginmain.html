@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ordergo – Sign up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="card signup-card">
+
+      <div class="hero">
+        <img src="image-60.png" alt="Chef welcoming you" />
+      </div>
+
+      <div class="panel">
+        <div class="brand">
+          <img src="logo-10.png" alt="Order" />
+          <span class="go">go</span>
+        </div>
+
+        <h1 class="title">Create your account!</h1>
+        <p class="subtitle">Enter your Full Details</p>
+
+        <form id="signupForm" novalidate>
+          <label class="field">
+            <img src="ph-user0.svg" alt="" />
+            <input type="text" name="username" placeholder="Username" autocomplete="username" required />
+          </label>
+          <label class="field">
+            <img src="email-icon0.svg" alt="" />
+            <input type="email" name="email" placeholder="Email" autocomplete="email" required />
+          </label>
+          <label class="field">
+            <img src="phone-icon0.svg" alt="" />
+            <input type="tel" name="phone" placeholder="Phone" autocomplete="tel" inputmode="tel" required />
+          </label>
+          <label class="field">
+            <img src="group0.svg" alt="" />
+            <input type="password" name="password" placeholder="Password" autocomplete="new-password" required />
+          </label>
+
+          <label class="remember">
+            <input type="checkbox" name="remember" />
+            Remember me
+          </label>
+
+          <p class="form-msg" id="signupMsg" role="alert" aria-live="polite"></p>
+          <button class="btn" id="signupContinue" type="submit">Continue</button>
+        </form>
+
+        <div class="social">
+          <p>Sign in With</p>
+          <div class="social-row">
+            <button class="social-btn" type="button" aria-label="Facebook"><img src="vector0.svg" alt="" /></button>
+            <button class="social-btn" type="button" aria-label="Google"><img src="google-icon0.svg" alt="" /></button>
+            <button class="social-btn" type="button" aria-label="Apple"><img src="group1.svg" alt="" /></button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+  <script src="../../shared/cart.js"></script>
+  <script>
+    /* Sign-up: save name / email / phone to the profile, log the user in, go home */
+    (function () {
+      var f = document.getElementById("signupForm");
+      var msg = document.getElementById("signupMsg");
+      var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      /* if the user already logged in with a mobile number, show it here */
+      try {
+        var pr = OrderGo.getProfile();
+        if (pr.phone) f.phone.value = pr.phone;
+        if (pr.name) f.username.value = pr.name;
+        if (pr.email) f.email.value = pr.email;
+      } catch (err) {}
+
+      function fail(input, text) {
+        input.closest(".field").style.borderColor = "#e5484d";
+        msg.textContent = text; input.focus();
+      }
+      [].forEach.call(f.querySelectorAll("input"), function (i) {
+        i.addEventListener("input", function () {
+          var fld = i.closest(".field"); if (fld) fld.style.borderColor = "";
+          msg.textContent = "";
+        });
+      });
+
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = f.username.value.trim();
+        var email = f.email.value.trim();
+        var phone = f.phone.value.replace(/\D/g, "").slice(-10);
+        if (name.length < 2) return fail(f.username, "Please enter your name.");
+        if (!EMAIL_RE.test(email)) return fail(f.email, "Enter a valid email address.");
+        if (f.phone.value.trim() && phone.length !== 10) return fail(f.phone, "Enter a valid 10-digit mobile number.");
+        if (f.password.value.length < 6) return fail(f.password, "Password must be at least 6 characters.");
+        try { OrderGo.login({ name: name, email: email, phone: phone }); } catch (err) {}
+        window.location.href = "../../home/ordergo.html";
+      });
+    })();
+  </script>
+</body>
+</html>
